@@ -30,7 +30,7 @@ def list_com_ports():
         })
     return com_list
 
-def check_com_port_usage(port_name):
+def com_port_in_use(port_name):
     "Returns True if port is in use or inaccessible"
     try:
         s = Serial(port_name)
@@ -41,8 +41,9 @@ def check_com_port_usage(port_name):
 
 if __name__ == "__main__":
     busy_ports = get_busy_ports()
-    print(f"Ports in use ({len(busy_ports)}):")
-    print(busy_ports[:MAX_PORTS], "..." if len(busy_ports)>MAX_PORTS else "")
+    amount = len(busy_ports)
+    print(f"Busy ports ({amount}):")
+    print(busy_ports[:MAX_PORTS], "..." if amount>MAX_PORTS else "")
 
     free_ports = get_free_ports()
     print(f"\nFree ports (1-{MAX_PORTS}):")
@@ -54,6 +55,7 @@ if __name__ == "__main__":
     else:
         print("\nDetected COM ports:")
         for p in com_ports:
-            in_use = check_com_port_usage(p["device"])
-            status = "IN USE" if in_use else "FREE"
-            print(f"{p['device']:<6}  {status:<7}  {p['description']}")
+            print("\nPort:       ", p['device'])
+            print("Status:     ", "IN USE" if com_port_in_use(p["device"]) else "FREE")
+            print("HWID:       ", p['hwid'])
+            print("Description:",p['description'])
